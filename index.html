@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070e1f">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="从猎户座、北斗七星和天琴座认识夜空，比较中西方星空故事，整理自己的观星问题。">
+  <title>星空故事探索员</title>
+  <link rel="icon" href="assets/star.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="stars.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#explore"><img src="assets/star.svg" alt="" width="43" height="43">星空故事探索员</a>
+      <nav aria-label="主要功能">
+        <a href="#explore"><i data-icon="compass"></i>星区探索</a>
+        <a href="#stories"><i data-icon="book"></i>中西故事</a>
+        <a href="#plan"><i data-icon="scope"></i>观星小计划</a>
+      </nav>
+      <button class="sources" data-open="sources"><i data-icon="library"></i>资料来源</button>
+    </div>
+  </header>
+  <noscript>请开启浏览器的 JavaScript 功能，以查看本地星图和故事。</noscript>
+  <main>
+    <section id="explore" hidden aria-label="星区探索">
+      <div class="hero">
+        <div class="wrap stage">
+          <div class="intro">
+            <div class="overline"><span class="ornament"></span>精选星区<span class="dot">·</span><span id="season"></span></div>
+            <div id="headline" aria-live="polite" aria-atomic="true"></div>
+            <div class="actions">
+              <button class="primary" data-open="detail">探索星区<i data-icon="arrow"></i></button>
+              <a class="button" href="#stories"><i data-icon="book"></i>读星空故事</a>
+            </div>
+          </div>
+          <div id="chart"></div>
+          <div class="pager">
+            <button class="circle" aria-label="上一星区" id="prev"><i data-icon="left"></i></button>
+            <span id="number"></span><span class="track"></span><span>03</span>
+            <button class="circle" aria-label="下一星区" id="next"><i data-icon="right"></i></button>
+          </div>
+          <button id="labels" aria-pressed="true"><i data-icon="eye"></i><span>隐藏星名</span></button>
+        </div>
+      </div>
+      <div class="wrap atlas">
+        <div class="section-title"><h2><i data-icon="spark"></i>星区图鉴</h2><span>北半球中纬度 · 季节仅供参考</span></div>
+        <div class="cards" id="cards"></div>
+        <p class="note">星图仅示意亮星的相对位置，背景为艺术插图。实际方向、可见范围随地点和时间变化。</p>
+      </div>
+    </section>
+    <section id="stories" class="wrap page" hidden>
+      <div class="overline"><span class="ornament"></span>星空文化</div>
+      <h1>中西方星空故事对照</h1>
+      <div class="choices" aria-label="选择故事星区" id="choices"></div>
+      <div id="comparison" aria-live="polite"></div>
+    </section>
+    <section id="plan" class="wrap page" hidden>
+      <div class="overline"><span class="ornament"></span>观测准备</div>
+      <h1>观星小计划</h1>
+      <p>填写观测条件，整理成提问。你可以复制后自行粘贴到智能体对话中。</p>
+      <div class="split planner">
+        <form class="panel" autocomplete="off" id="conditions">
+          <h2>观测条件</h2>
+          <div class="fields">
+            <label>城市<input id="city" required maxlength="32" placeholder="只需城市名" pattern=".*\S.*" title="请填写城市名"></label>
+            <label>观测日期<input type="date" id="date" required></label>
+            <label>预计天气<select id="weather" required>
+              <option value="">请选择天气</option><option>晴朗</option><option>少云</option><option>多云</option><option>阴天</option><option>雨雪</option><option>雾霾</option><option>尚不确定</option>
+            </select></label>
+            <label>可用时间<input id="time" required maxlength="40" placeholder="如 晚上 8 点起 30 分钟" pattern=".*\S.*" title="请填写时段或时长"></label>
+            <label>观测设备<select id="gear" required>
+              <option value="">请选择设备</option><option>肉眼</option><option>双筒望远镜</option><option>天文望远镜</option><option>手机或相机</option>
+            </select></label>
+            <label>感兴趣的星区<select id="target"></select></label>
+          </div>
+          <p class="note">本页不定位、不查询天气、不保存或自动发送输入。请勿填写详细地址或联系方式。</p>
+          <div class="actions"><button type="submit" class="primary">整理提问<i data-icon="arrow"></i></button><button type="reset">清空</button></div>
+        </form>
+        <div class="panel output">
+          <h2>发给智能体的提问</h2>
+          <textarea id="question" aria-label="整理好的提问" readonly placeholder="填写左侧或上方的观测条件，点击「整理提问」即可在这里预览。"></textarea>
+          <div class="actions">
+            <button id="copy" disabled><i data-icon="copy"></i>复制提问</button>
+            <a class="button primary" id="agent" aria-disabled="true" target="_blank" rel="noopener noreferrer">打开智能体<i data-icon="external"></i></a>
+          </div>
+          <div id="feedback" role="status"></div>
+          <p id="state"></p>
+          <p class="note">复制会将文字放入系统剪贴板。粘贴发送后，信息由第三方平台按其规则处理。出发前请复核天气、能见度和场地安全。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>星空故事探索员</span><span>课程实践作品</span></footer>
+  <dialog aria-labelledby="modal-title">
+    <button class="circle close" aria-label="关闭"><i data-icon="close"></i></button>
+    <div id="modal"></div>
+  </dialog>
+</body>
+</html>
