@@ -135,6 +135,7 @@ function clearQuestion() {
   $('#copy').disabled = true;
   $('#feedback').textContent = '';
 }
+form.addEventListener('input', clearQuestion);
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (!form.reportValidity()) return;
@@ -159,7 +160,12 @@ $('#copy').addEventListener('click', async () => {
     await navigator.clipboard.writeText(question.value);
   } catch {
     question.focus(); question.select();
-    document.execCommand('copy');
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { /* 浏览器可能禁止复制 */ }
+    if (!copied) {
+      $('#feedback').textContent = '浏览器未允许自动复制，请手动复制选中的提问。';
+      return;
+    }
   }
   $('#feedback').textContent = '提问已复制到剪贴板。';
 });
@@ -173,15 +179,8 @@ const agent = $('#agent');
 if (configured) {
   agent.href = shareUrl.trim();
   agent.setAttribute('aria-disabled','false');
-  agent.addEventListener('click', event => {
-    if (!question.value) {
-      event.preventDefault();
-      $('#feedback').textContent = '请先整理提问，然后在智能体页面粘贴发送。';
-    } else {
-      $('#feedback').textContent = '已打开智能体。请在对话框中粘贴并检查提问后自行发送。';
-    }
-  });
-  $('#state').textContent = '已填入公开分享入口。整理好的提问仍需手动粘贴。';
+  $('#state').textContent = (agent.hostname === 'appbuilder.baidu.com'
+    ? '百度千帆需要登录后才能提问。' : '') + '可直接打开智能体聊星空，也可复制观测提问后手动粘贴发送。';
 } else {
   agent.removeAttribute('href');
   $('#state').innerHTML = `智能体还没有连接。请在 <code>config.js</code> 填入你发布后的 HTTPS 公开分享链接。`;
